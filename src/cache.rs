@@ -142,6 +142,6 @@ mod tests {
     fn test_cache() {
         assert!(CACHE.get("test").is_none());
         let _ = CACHE.insert("test", Cow::Borrowed("Hello!"));
-        assert!(CACHE.get("test").unwrap().as_ref() == "Hello!");
+        assert_eq!(CACHE.get("test").unwrap().as_ref(), "Hello!");
     }
 }
